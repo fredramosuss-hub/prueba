@@ -1,0 +1,1421 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Semperfrios – Servicio Técnico Especializado</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;900&family=Barlow:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --blue-dark: #0a1a3a;
+    --blue-mid: #0d3b8c;
+    --blue-bright: #1565e8;
+    --blue-ice: #4da8ff;
+    --cyan: #00d4ff;
+    --white: #f0f6ff;
+    --gray: #8aa5c8;
+    --accent: #00e5ff;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Barlow', sans-serif;
+    background: var(--blue-dark);
+    color: var(--white);
+    overflow-x: hidden;
+  }
+
+  /* === NOISE TEXTURE OVERLAY === */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 1000;
+    opacity: 0.4;
+  }
+
+  /* === NAV === */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 900;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1rem 5%;
+    background: rgba(10,26,58,0.85);
+    backdrop-filter: blur(18px);
+    border-bottom: 1px solid rgba(0,212,255,0.12);
+  }
+
+  .nav-logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+  }
+
+  .nav-logo svg {
+    width: 44px;
+    height: 44px;
+  }
+
+  .nav-logo-text {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    font-size: 1.5rem;
+    letter-spacing: 0.08em;
+    color: var(--white);
+    line-height: 1;
+  }
+
+  .nav-logo-text span {
+    display: block;
+    font-size: 0.65rem;
+    font-weight: 400;
+    letter-spacing: 0.25em;
+    color: var(--cyan);
+    text-transform: uppercase;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 2.5rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    color: var(--gray);
+    text-decoration: none;
+    font-size: 0.85rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    font-weight: 500;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--cyan); }
+
+  .nav-cta {
+    background: var(--blue-bright);
+    color: var(--white) !important;
+    padding: 0.55rem 1.3rem;
+    border-radius: 3px;
+    font-weight: 600 !important;
+    transition: background 0.2s !important;
+  }
+
+  .nav-cta:hover { background: var(--blue-ice) !important; color: var(--blue-dark) !important; }
+
+  /* === HERO === */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding: 8rem 5% 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 70% 50%, rgba(21,101,232,0.18) 0%, transparent 65%),
+      radial-gradient(ellipse 50% 80% at 20% 80%, rgba(0,212,255,0.06) 0%, transparent 60%),
+      linear-gradient(160deg, #0a1a3a 0%, #061228 100%);
+  }
+
+  .hero-grid-lines {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(0,212,255,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,212,255,0.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+    mask-image: linear-gradient(to bottom, transparent 0%, black 20%, black 80%, transparent 100%);
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+  }
+
+  .hero-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(0,212,255,0.1);
+    border: 1px solid rgba(0,212,255,0.25);
+    padding: 0.4rem 1rem;
+    border-radius: 2px;
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--cyan);
+    margin-bottom: 1.5rem;
+    animation: fadeSlideUp 0.8s ease both;
+  }
+
+  .hero-tag::before {
+    content: '';
+    width: 6px; height: 6px;
+    background: var(--cyan);
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.4; transform: scale(1.4); }
+  }
+
+  .hero h1 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    font-size: clamp(3rem, 6vw, 5.5rem);
+    line-height: 0.95;
+    letter-spacing: -0.01em;
+    text-transform: uppercase;
+    animation: fadeSlideUp 0.8s 0.15s ease both;
+  }
+
+  .hero h1 .line-accent {
+    color: transparent;
+    -webkit-text-stroke: 2px var(--blue-ice);
+    display: block;
+  }
+
+  .hero h1 .line-solid {
+    color: var(--white);
+    display: block;
+  }
+
+  .hero-sub {
+    margin-top: 1.5rem;
+    font-size: 1.05rem;
+    line-height: 1.7;
+    color: var(--gray);
+    max-width: 500px;
+    animation: fadeSlideUp 0.8s 0.3s ease both;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 1rem;
+    margin-top: 2.5rem;
+    animation: fadeSlideUp 0.8s 0.45s ease both;
+  }
+
+  .btn-primary {
+    background: var(--blue-bright);
+    color: var(--white);
+    padding: 0.9rem 2rem;
+    border-radius: 3px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 1rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: all 0.2s;
+    border: 2px solid transparent;
+  }
+
+  .btn-primary:hover {
+    background: transparent;
+    border-color: var(--blue-bright);
+    color: var(--blue-ice);
+  }
+
+  .btn-outline {
+    background: transparent;
+    color: var(--cyan);
+    padding: 0.9rem 2rem;
+    border-radius: 3px;
+    border: 2px solid rgba(0,212,255,0.35);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 1rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: all 0.2s;
+  }
+
+  .btn-outline:hover {
+    background: rgba(0,212,255,0.1);
+    border-color: var(--cyan);
+  }
+
+  .hero-stats {
+    display: flex;
+    gap: 3rem;
+    margin-top: 3.5rem;
+    animation: fadeSlideUp 0.8s 0.6s ease both;
+  }
+
+  .stat-num {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    font-size: 2.2rem;
+    color: var(--cyan);
+    line-height: 1;
+  }
+
+  .stat-label {
+    font-size: 0.75rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--gray);
+    margin-top: 0.2rem;
+  }
+
+  .hero-visual {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    animation: fadeIn 1.2s 0.3s ease both;
+  }
+
+  .gear-logo-big {
+    width: clamp(260px, 35vw, 420px);
+    height: clamp(260px, 35vw, 420px);
+    position: relative;
+  }
+
+  .gear-logo-big svg {
+    width: 100%;
+    height: 100%;
+    animation: rotateSlow 30s linear infinite;
+    filter: drop-shadow(0 0 40px rgba(0,212,255,0.25)) drop-shadow(0 0 80px rgba(21,101,232,0.2));
+  }
+
+  .gear-ring {
+    position: absolute;
+    inset: -30px;
+    border-radius: 50%;
+    border: 1px solid rgba(0,212,255,0.12);
+    animation: rotateSlow 20s linear infinite reverse;
+  }
+
+  .gear-ring-2 {
+    position: absolute;
+    inset: -60px;
+    border-radius: 50%;
+    border: 1px dashed rgba(0,212,255,0.06);
+    animation: rotateSlow 40s linear infinite;
+  }
+
+  @keyframes rotateSlow {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+
+  @keyframes fadeSlideUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  /* === SECTION BASE === */
+  section {
+    padding: 6rem 5%;
+    position: relative;
+  }
+
+  .section-tag {
+    font-size: 0.72rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--cyan);
+    margin-bottom: 0.75rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .section-tag::before {
+    content: '';
+    width: 28px;
+    height: 1px;
+    background: var(--cyan);
+  }
+
+  .section-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    text-transform: uppercase;
+    line-height: 1.05;
+    letter-spacing: 0.01em;
+  }
+
+  .section-title em {
+    font-style: normal;
+    color: var(--blue-ice);
+  }
+
+  /* === SERVICES === */
+  .services {
+    background: linear-gradient(180deg, #061228 0%, #0a1a3a 100%);
+  }
+
+  .services-header {
+    text-align: center;
+    max-width: 640px;
+    margin: 0 auto 4rem;
+  }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+    gap: 1.5px;
+    background: rgba(0,212,255,0.06);
+    border: 1px solid rgba(0,212,255,0.08);
+  }
+
+  .service-card {
+    background: #061228;
+    padding: 2.5rem 2rem;
+    position: relative;
+    overflow: hidden;
+    transition: background 0.3s;
+    cursor: default;
+  }
+
+  .service-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--blue-bright), transparent);
+    transform: scaleX(0);
+    transition: transform 0.4s;
+  }
+
+  .service-card:hover { background: #0b1e3e; }
+  .service-card:hover::before { transform: scaleX(1); }
+
+  .service-icon {
+    width: 52px;
+    height: 52px;
+    background: rgba(21,101,232,0.15);
+    border: 1px solid rgba(21,101,232,0.3);
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1.5rem;
+    font-size: 1.5rem;
+    transition: background 0.3s;
+  }
+
+  .service-card:hover .service-icon {
+    background: rgba(21,101,232,0.3);
+  }
+
+  .service-card h3 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 1.2rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    margin-bottom: 0.75rem;
+    color: var(--white);
+  }
+
+  .service-card p {
+    font-size: 0.88rem;
+    line-height: 1.7;
+    color: var(--gray);
+  }
+
+  .service-card ul {
+    list-style: none;
+    margin-top: 1rem;
+  }
+
+  .service-card ul li {
+    font-size: 0.83rem;
+    color: var(--gray);
+    padding: 0.25rem 0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .service-card ul li::before {
+    content: '▸';
+    color: var(--cyan);
+    font-size: 0.7rem;
+  }
+
+  /* === SPECIALTIES (Engineering) === */
+  .engineering {
+    background: var(--blue-dark);
+  }
+
+  .eng-layout {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 5rem;
+    align-items: center;
+    margin-top: 4rem;
+  }
+
+  .eng-cards {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    background: rgba(0,212,255,0.08);
+  }
+
+  .eng-card {
+    background: #0a1a3a;
+    padding: 1.75rem 2rem;
+    display: flex;
+    align-items: flex-start;
+    gap: 1.5rem;
+    transition: background 0.2s;
+  }
+
+  .eng-card:hover { background: #0f2147; }
+
+  .eng-num {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 2.8rem;
+    font-weight: 900;
+    color: rgba(21,101,232,0.3);
+    line-height: 1;
+    min-width: 48px;
+  }
+
+  .eng-card h4 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 1.1rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--white);
+    margin-bottom: 0.4rem;
+  }
+
+  .eng-card p {
+    font-size: 0.85rem;
+    color: var(--gray);
+    line-height: 1.6;
+  }
+
+  .eng-highlight {
+    background: rgba(21,101,232,0.1);
+    border: 1px solid rgba(21,101,232,0.25);
+    border-radius: 4px;
+    padding: 3rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .eng-highlight::before {
+    content: '';
+    position: absolute;
+    top: -80px; right: -80px;
+    width: 260px; height: 260px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(0,212,255,0.08) 0%, transparent 70%);
+  }
+
+  .eng-highlight h3 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    font-size: 1.6rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    margin-bottom: 1.5rem;
+    color: var(--cyan);
+  }
+
+  .eng-highlight p {
+    font-size: 0.92rem;
+    line-height: 1.75;
+    color: var(--gray);
+    margin-bottom: 1.5rem;
+  }
+
+  .tech-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .tech-tag {
+    background: rgba(0,212,255,0.06);
+    border: 1px solid rgba(0,212,255,0.18);
+    color: var(--cyan);
+    font-size: 0.72rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 0.3rem 0.75rem;
+    border-radius: 2px;
+  }
+
+  /* === SECTORS === */
+  .sectors {
+    background: linear-gradient(180deg, #0a1a3a 0%, #061228 100%);
+  }
+
+  .sectors-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1.5rem;
+    margin-top: 3rem;
+  }
+
+  .sector-card {
+    border: 1px solid rgba(0,212,255,0.1);
+    padding: 2rem 1.5rem;
+    border-radius: 2px;
+    text-align: center;
+    transition: all 0.3s;
+    background: rgba(10,26,58,0.5);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .sector-card::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at center, rgba(21,101,232,0.1) 0%, transparent 70%);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  .sector-card:hover {
+    border-color: rgba(0,212,255,0.3);
+    transform: translateY(-4px);
+  }
+
+  .sector-card:hover::after { opacity: 1; }
+
+  .sector-icon {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+  }
+
+  .sector-card h4 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 1.05rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--white);
+    margin-bottom: 0.5rem;
+  }
+
+  .sector-card p {
+    font-size: 0.82rem;
+    color: var(--gray);
+    line-height: 1.6;
+  }
+
+  /* === WHY US === */
+  .why {
+    background: var(--blue-dark);
+  }
+
+  .why-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+    background: rgba(0,212,255,0.06);
+    margin-top: 3.5rem;
+  }
+
+  .why-item {
+    background: #0a1a3a;
+    padding: 2.5rem;
+    display: flex;
+    gap: 1.5rem;
+    transition: background 0.2s;
+  }
+
+  .why-item:hover { background: #0d2050; }
+
+  .why-dot {
+    width: 12px;
+    height: 12px;
+    min-width: 12px;
+    background: var(--cyan);
+    border-radius: 50%;
+    margin-top: 5px;
+    box-shadow: 0 0 12px var(--cyan);
+  }
+
+  .why-item h4 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 1.05rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-bottom: 0.5rem;
+  }
+
+  .why-item p {
+    font-size: 0.86rem;
+    color: var(--gray);
+    line-height: 1.65;
+  }
+
+  /* === CONTACT === */
+  .contact {
+    background: linear-gradient(180deg, #061228 0%, #030d1f 100%);
+    padding-bottom: 0;
+  }
+
+  .contact-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: start;
+    padding-bottom: 6rem;
+  }
+
+  .contact-info h2 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    font-size: clamp(2.2rem, 4vw, 3.5rem);
+    text-transform: uppercase;
+    line-height: 1;
+    margin-bottom: 1.5rem;
+  }
+
+  .contact-info h2 span { color: var(--cyan); }
+
+  .contact-info p {
+    color: var(--gray);
+    font-size: 0.95rem;
+    line-height: 1.75;
+    margin-bottom: 2.5rem;
+  }
+
+  .contact-details {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+
+  .contact-item {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .contact-item-icon {
+    width: 44px;
+    height: 44px;
+    background: rgba(21,101,232,0.15);
+    border: 1px solid rgba(21,101,232,0.3);
+    border-radius: 3px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    flex-shrink: 0;
+  }
+
+  .contact-item-text strong {
+    display: block;
+    font-size: 0.72rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--cyan);
+    margin-bottom: 0.1rem;
+  }
+
+  .contact-item-text a,
+  .contact-item-text span {
+    font-size: 0.95rem;
+    color: var(--white);
+    text-decoration: none;
+  }
+
+  .contact-item-text a:hover { color: var(--cyan); }
+
+  /* Contact Form */
+  .contact-form {
+    background: rgba(255,255,255,0.02);
+    border: 1px solid rgba(0,212,255,0.1);
+    border-radius: 4px;
+    padding: 2.5rem;
+  }
+
+  .contact-form h3 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 1.3rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-bottom: 1.75rem;
+    color: var(--white);
+  }
+
+  .form-group {
+    margin-bottom: 1.25rem;
+  }
+
+  .form-group label {
+    display: block;
+    font-size: 0.72rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--gray);
+    margin-bottom: 0.5rem;
+  }
+
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    width: 100%;
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(0,212,255,0.12);
+    border-radius: 2px;
+    padding: 0.75rem 1rem;
+    color: var(--white);
+    font-family: 'Barlow', sans-serif;
+    font-size: 0.9rem;
+    transition: border-color 0.2s;
+    outline: none;
+  }
+
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus {
+    border-color: rgba(0,212,255,0.4);
+  }
+
+  .form-group select option { background: #0a1a3a; }
+
+  .form-group textarea {
+    min-height: 120px;
+    resize: vertical;
+  }
+
+  .form-submit {
+    width: 100%;
+    background: var(--blue-bright);
+    color: var(--white);
+    border: none;
+    padding: 1rem;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 1.05rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    border-radius: 2px;
+    cursor: pointer;
+    transition: background 0.2s;
+    margin-top: 0.5rem;
+  }
+
+  .form-submit:hover { background: var(--blue-ice); }
+
+  /* === FOOTER === */
+  footer {
+    background: #030d1f;
+    border-top: 1px solid rgba(0,212,255,0.08);
+    padding: 2rem 5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  footer p {
+    font-size: 0.8rem;
+    color: var(--gray);
+  }
+
+  .footer-social {
+    display: flex;
+    gap: 1rem;
+  }
+
+  .footer-social a {
+    color: var(--gray);
+    font-size: 0.8rem;
+    text-decoration: none;
+    letter-spacing: 0.1em;
+    transition: color 0.2s;
+  }
+
+  .footer-social a:hover { color: var(--cyan); }
+
+  /* === WHATSAPP FLOAT === */
+  .wa-float {
+    position: fixed;
+    bottom: 2rem;
+    right: 2rem;
+    z-index: 800;
+    width: 56px;
+    height: 56px;
+    background: #25d366;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 24px rgba(37,211,102,0.4);
+    text-decoration: none;
+    font-size: 1.5rem;
+    animation: floatBounce 3s ease-in-out infinite;
+    transition: transform 0.2s;
+  }
+
+  .wa-float:hover { transform: scale(1.1); }
+
+  @keyframes floatBounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-6px); }
+  }
+
+  /* === HAMBURGER MOBILE === */
+  .nav-toggle {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    cursor: pointer;
+  }
+
+  .nav-toggle span {
+    width: 25px;
+    height: 2px;
+    background: var(--white);
+    transition: all 0.3s;
+  }
+
+  /* === SCROLL ANIMATIONS === */
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* === RESPONSIVE === */
+  @media (max-width: 900px) {
+    .hero {
+      grid-template-columns: 1fr;
+      text-align: center;
+      padding-top: 7rem;
+    }
+
+    .hero h1 { font-size: 3rem; }
+    .hero-actions { justify-content: center; }
+    .hero-stats { justify-content: center; }
+    .hero-visual { margin-top: 3rem; }
+
+    .eng-layout { grid-template-columns: 1fr; gap: 2rem; }
+    .contact-layout { grid-template-columns: 1fr; gap: 3rem; }
+    .why-grid { grid-template-columns: 1fr; }
+
+    .nav-links { display: none; }
+    .nav-toggle { display: flex; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== NAV ===== -->
+<nav>
+  <a href="#hero" class="nav-logo">
+    <!-- Gear + Snowflake Logo SVG -->
+    <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M50 15C50 15 45 10 40 12 35 14 33 20 33 20L28 19C28 19 22 17 20 22 18 27 22 31 22 31L20 36C20 36 16 40 18 45 20 50 26 50 26 50L26 55C26 55 20 58 20 63 20 68 26 70 26 70L28 75C28 75 20 79 22 84 24 89 30 88 30 88L35 85C35 85 38 90 43 90 48 90 50 85 50 85 50 85 52 90 57 90 62 90 65 85 65 85L70 88C70 88 76 89 78 84 80 79 72 75 72 75L74 70C74 70 80 68 80 63 80 58 74 55 74 55L74 50C74 50 80 50 82 45 84 40 80 36 80 36L78 31C78 31 82 27 80 22 78 17 72 19 72 19L67 20C67 20 65 14 60 12 55 10 50 15 50 15Z" fill="#0d3b8c" stroke="#1565e8" stroke-width="2"/>
+      <!-- Snowflake -->
+      <line x1="50" y1="32" x2="50" y2="68" stroke="#00d4ff" stroke-width="3" stroke-linecap="round"/>
+      <line x1="32" y1="50" x2="68" y2="50" stroke="#00d4ff" stroke-width="3" stroke-linecap="round"/>
+      <line x1="37" y1="37" x2="63" y2="63" stroke="#00d4ff" stroke-width="3" stroke-linecap="round"/>
+      <line x1="63" y1="37" x2="37" y2="63" stroke="#00d4ff" stroke-width="3" stroke-linecap="round"/>
+      <!-- Tips -->
+      <line x1="50" y1="32" x2="46" y2="38" stroke="#00d4ff" stroke-width="2" stroke-linecap="round"/>
+      <line x1="50" y1="32" x2="54" y2="38" stroke="#00d4ff" stroke-width="2" stroke-linecap="round"/>
+      <line x1="50" y1="68" x2="46" y2="62" stroke="#00d4ff" stroke-width="2" stroke-linecap="round"/>
+      <line x1="50" y1="68" x2="54" y2="62" stroke="#00d4ff" stroke-width="2" stroke-linecap="round"/>
+      <line x1="32" y1="50" x2="38" y2="46" stroke="#00d4ff" stroke-width="2" stroke-linecap="round"/>
+      <line x1="32" y1="50" x2="38" y2="54" stroke="#00d4ff" stroke-width="2" stroke-linecap="round"/>
+      <line x1="68" y1="50" x2="62" y2="46" stroke="#00d4ff" stroke-width="2" stroke-linecap="round"/>
+      <line x1="68" y1="50" x2="62" y2="54" stroke="#00d4ff" stroke-width="2" stroke-linecap="round"/>
+    </svg>
+    <div class="nav-logo-text">
+      Semperfrios
+      <span>Servicio Técnico Especializado</span>
+    </div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#servicios">Servicios</a></li>
+    <li><a href="#ingenieria">Ingeniería</a></li>
+    <li><a href="#sectores">Sectores</a></li>
+    <li><a href="#nosotros">Nosotros</a></li>
+    <li><a href="#contacto" class="nav-cta">Contactar</a></li>
+  </ul>
+  <div class="nav-toggle" onclick="this.classList.toggle('open')">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- ===== HERO ===== -->
+<section class="hero" id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid-lines"></div>
+
+  <div class="hero-content">
+    <div class="hero-tag">Soluciones Expertas · Caracas, Venezuela</div>
+    <h1>
+      <span class="line-accent">Control</span>
+      <span class="line-solid">Térmico</span>
+      <span class="line-solid">Total</span>
+    </h1>
+    <p class="hero-sub">
+      Diseño, instalación y mantenimiento de sistemas HVAC y refrigeración industrial, residencial y hospitalaria. Ingeniería de precisión para cada proyecto.
+    </p>
+    <div class="hero-actions">
+      <a href="#contacto" class="btn-primary">Solicitar Servicio</a>
+      <a href="#servicios" class="btn-outline">Ver Servicios</a>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="stat-num">100%</div>
+        <div class="stat-label">Profesionalismo</div>
+      </div>
+      <div>
+        <div class="stat-num">24/7</div>
+        <div class="stat-label">Disponibilidad</div>
+      </div>
+      <div>
+        <div class="stat-num">GRATIS</div>
+        <div class="stat-label">Revisión técnica</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-visual">
+    <div class="gear-logo-big">
+      <div class="gear-ring-2"></div>
+      <div class="gear-ring"></div>
+      <svg viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- Outer gear -->
+        <path d="M100 20C100 20 90 8 80 12 70 16 67 28 67 28L55 26C55 26 42 22 38 32 34 42 42 50 42 50L38 62C38 62 28 70 32 80 36 90 48 90 48 90L48 102C48 102 34 110 34 120 34 130 48 136 48 136L52 148C52 148 38 158 42 168 46 178 58 176 58 176L68 168C68 168 76 178 86 178 96 178 100 168 100 168 100 168 104 178 114 178 124 178 132 168 132 168L142 176C142 176 154 178 158 168 162 158 148 148 148 148L152 136C152 136 166 130 166 120 166 110 152 102 152 102L152 90C152 90 164 90 168 80 172 70 162 62 162 62L158 50C158 50 166 42 162 32 158 22 145 26 145 26L133 28C133 28 130 16 120 12 110 8 100 20 100 20Z" fill="#0d3b8c" stroke="#1565e8" stroke-width="3"/>
+        <!-- Inner circle -->
+        <circle cx="100" cy="100" r="45" fill="#061228" stroke="#1565e8" stroke-width="2"/>
+        <!-- Snowflake big -->
+        <line x1="100" y1="63" x2="100" y2="137" stroke="#00d4ff" stroke-width="4" stroke-linecap="round"/>
+        <line x1="63" y1="100" x2="137" y2="100" stroke="#00d4ff" stroke-width="4" stroke-linecap="round"/>
+        <line x1="74" y1="74" x2="126" y2="126" stroke="#00d4ff" stroke-width="4" stroke-linecap="round"/>
+        <line x1="126" y1="74" x2="74" y2="126" stroke="#00d4ff" stroke-width="4" stroke-linecap="round"/>
+        <!-- Snowflake tips -->
+        <line x1="100" y1="63" x2="92" y2="75" stroke="#4da8ff" stroke-width="2.5" stroke-linecap="round"/>
+        <line x1="100" y1="63" x2="108" y2="75" stroke="#4da8ff" stroke-width="2.5" stroke-linecap="round"/>
+        <line x1="100" y1="137" x2="92" y2="125" stroke="#4da8ff" stroke-width="2.5" stroke-linecap="round"/>
+        <line x1="100" y1="137" x2="108" y2="125" stroke="#4da8ff" stroke-width="2.5" stroke-linecap="round"/>
+        <line x1="63" y1="100" x2="75" y2="92" stroke="#4da8ff" stroke-width="2.5" stroke-linecap="round"/>
+        <line x1="63" y1="100" x2="75" y2="108" stroke="#4da8ff" stroke-width="2.5" stroke-linecap="round"/>
+        <line x1="137" y1="100" x2="125" y2="92" stroke="#4da8ff" stroke-width="2.5" stroke-linecap="round"/>
+        <line x1="137" y1="100" x2="125" y2="108" stroke="#4da8ff" stroke-width="2.5" stroke-linecap="round"/>
+        <!-- Center dot -->
+        <circle cx="100" cy="100" r="6" fill="#00d4ff"/>
+        <circle cx="100" cy="100" r="3" fill="#061228"/>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SERVICES ===== -->
+<section class="services" id="servicios">
+  <div class="services-header reveal">
+    <div class="section-tag">Nuestros Servicios</div>
+    <h2 class="section-title">Soluciones <em>Integrales</em> en Refrigeración</h2>
+  </div>
+
+  <div class="services-grid reveal">
+    <div class="service-card">
+      <div class="service-icon">❄️</div>
+      <h3>Aire Acondicionado</h3>
+      <p>Servicio completo para sistemas residenciales, comerciales e industriales. Revisiones técnicas gratuitas.</p>
+      <ul>
+        <li>Instalaciones y reparaciones</li>
+        <li>Mantenimientos preventivos</li>
+        <li>Sistemas Split, Cassette, Ducto</li>
+        <li>Sistemas VRF / VRV</li>
+      </ul>
+    </div>
+
+    <div class="service-card">
+      <div class="service-icon">🌡️</div>
+      <h3>Congelación Industrial</h3>
+      <p>Soluciones en sistemas de refrigeración y congelación para industria alimentaria, farmacéutica y más.</p>
+      <ul>
+        <li>Cuartos fríos y cámaras</li>
+        <li>Compresores semi-sellados</li>
+        <li>Unidades condensadoras</li>
+        <li>Asesorías técnicas especializadas</li>
+      </ul>
+    </div>
+
+    <div class="service-card">
+      <div class="service-icon">🏠</div>
+      <h3>Neveras y Congeladores</h3>
+      <p>Reparación y mantenimiento de equipos domésticos y comerciales de refrigeración.</p>
+      <ul>
+        <li>Diagnóstico y reparación</li>
+        <li>Carga de gas refrigerante</li>
+        <li>Servicio a domicilio</li>
+        <li>Todas las marcas</li>
+      </ul>
+    </div>
+
+    <div class="service-card">
+      <div class="service-icon">🧊</div>
+      <h3>Fabricadoras de Hielo</h3>
+      <p>Instalación y mantenimiento de máquinas de hielo industriales y comerciales.</p>
+      <ul>
+        <li>Instalación y puesta en marcha</li>
+        <li>Mantenimiento periódico</li>
+        <li>Reparación de averías</li>
+        <li>Optimización de rendimiento</li>
+      </ul>
+    </div>
+
+    <div class="service-card">
+      <div class="service-icon">🏥</div>
+      <h3>Refrigeración Hospitalaria</h3>
+      <p>Sistemas especializados para instalaciones de salud con estrictos estándares de temperatura y confiabilidad.</p>
+      <ul>
+        <li>Salas de operaciones</li>
+        <li>Almacenamiento de medicamentos</li>
+        <li>Laboratorios clínicos</li>
+        <li>Monitoreo y control</li>
+      </ul>
+    </div>
+
+    <div class="service-card">
+      <div class="service-icon">🔧</div>
+      <h3>Sistemas VRF</h3>
+      <p>Instalación, diagnóstico y mantenimiento de sistemas de flujo de refrigerante variable para grandes edificaciones.</p>
+      <ul>
+        <li>Asesorías técnicas</li>
+        <li>Instalaciones completas</li>
+        <li>Diagnóstico por fallas</li>
+        <li>Optimización energética</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ===== ENGINEERING ===== -->
+<section class="engineering" id="ingenieria">
+  <div class="section-tag reveal">Ingeniería Especializada</div>
+  <h2 class="section-title reveal">Diseño y <em>Modelado</em><br>de Precisión</h2>
+
+  <div class="eng-layout">
+    <div class="eng-cards reveal">
+      <div class="eng-card">
+        <div class="eng-num">01</div>
+        <div>
+          <h4>Cálculo de Cargas Térmicas</h4>
+          <p>Dimensionamiento preciso de sistemas HVAC/R mediante metodologías ASHRAE, garantizando eficiencia energética y confort óptimo.</p>
+        </div>
+      </div>
+      <div class="eng-card">
+        <div class="eng-num">02</div>
+        <div>
+          <h4>Planos y Modelado BIM</h4>
+          <p>Elaboración de planos MEP y modelos BIM (Building Information Modeling) para proyectos de construcción e instalaciones.</p>
+        </div>
+      </div>
+      <div class="eng-card">
+        <div class="eng-num">03</div>
+        <div>
+          <h4>Simulaciones CFD</h4>
+          <p>Dinámica de Fluidos Computacional para analizar distribución del aire, temperatura y flujos en espacios críticos antes de la instalación.</p>
+        </div>
+      </div>
+      <div class="eng-card">
+        <div class="eng-num">04</div>
+        <div>
+          <h4>Diseño de Sistemas HVAC</h4>
+          <p>Diseño integral de sistemas de climatización, ventilación y calidad del aire para proyectos residenciales, comerciales e industriales.</p>
+        </div>
+      </div>
+      <div class="eng-card">
+        <div class="eng-num">05</div>
+        <div>
+          <h4>Auditorías Energéticas</h4>
+          <p>Evaluación y optimización del consumo energético en sistemas de refrigeración y climatización existentes.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="eng-highlight reveal">
+      <h3>Ingeniería que Marca la Diferencia</h3>
+      <p>
+        Combinamos el dominio técnico en campo con herramientas de ingeniería avanzada para ofrecer proyectos que van más allá de la instalación tradicional. Cada proyecto inicia con un análisis riguroso que garantiza resultados óptimos desde el primer día.
+      </p>
+      <p>
+        Nuestro equipo está capacitado en las últimas metodologías internacionales, aplicando estándares ASHRAE, SMACNA y normas ISO para cada proyecto, sin importar su escala.
+      </p>
+      <div class="tech-tags">
+        <span class="tech-tag">ASHRAE</span>
+        <span class="tech-tag">BIM Revit MEP</span>
+        <span class="tech-tag">AutoCAD</span>
+        <span class="tech-tag">CFD Ansys</span>
+        <span class="tech-tag">HAP / Trace 700</span>
+        <span class="tech-tag">SMACNA</span>
+        <span class="tech-tag">HVAC Design</span>
+        <span class="tech-tag">Refrigeración Industrial</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SECTORS ===== -->
+<section class="sectors" id="sectores">
+  <div class="section-tag reveal">Sectores que Atendemos</div>
+  <h2 class="section-title reveal">Experiencia en <em>Todos</em><br>los Sectores</h2>
+
+  <div class="sectors-grid reveal">
+    <div class="sector-card">
+      <div class="sector-icon">🏭</div>
+      <h4>Industrial</h4>
+      <p>Plantas de producción, almacenes frigoríficos y complejos industriales con altas demandas de refrigeración.</p>
+    </div>
+    <div class="sector-card">
+      <div class="sector-icon">🏠</div>
+      <h4>Residencial</h4>
+      <p>Viviendas unifamiliares y edificios residenciales con soluciones de confort eficientes y económicas.</p>
+    </div>
+    <div class="sector-card">
+      <div class="sector-icon">🏥</div>
+      <h4>Hospitalario</h4>
+      <p>Hospitales, clínicas y laboratorios con requerimientos estrictos de temperatura, filtración y continuidad.</p>
+    </div>
+    <div class="sector-card">
+      <div class="sector-icon">🏪</div>
+      <h4>Comercial</h4>
+      <p>Centros comerciales, supermercados, restaurantes y locales comerciales de todos los tamaños.</p>
+    </div>
+    <div class="sector-card">
+      <div class="sector-icon">💊</div>
+      <h4>Farmacéutico</h4>
+      <p>Almacenes de medicamentos y laboratorios con control preciso de temperatura y humedad.</p>
+    </div>
+    <div class="sector-card">
+      <div class="sector-icon">🏗️</div>
+      <h4>Proyectos Nuevos</h4>
+      <p>Consultoría desde la etapa de diseño hasta la puesta en marcha de nuevas instalaciones.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== WHY US ===== -->
+<section class="why" id="nosotros">
+  <div style="max-width: 600px;" class="reveal">
+    <div class="section-tag">¿Por Qué Semperfrios?</div>
+    <h2 class="section-title">Profesionalismo y <em>Responsabilidad</em></h2>
+  </div>
+
+  <div class="why-grid reveal">
+    <div class="why-item">
+      <div class="why-dot"></div>
+      <div>
+        <h4>Revisiones Técnicas Gratuitas</h4>
+        <p>Diagnóstico sin costo para que tomes decisiones informadas antes de cualquier reparación o instalación.</p>
+      </div>
+    </div>
+    <div class="why-item">
+      <div class="why-dot"></div>
+      <div>
+        <h4>Servicio a Domicilio</h4>
+        <p>Atendemos toda la Gran Caracas. Nuestro equipo se desplaza a donde lo necesites, residencial o industrial.</p>
+      </div>
+    </div>
+    <div class="why-item">
+      <div class="why-dot"></div>
+      <div>
+        <h4>Técnicos Certificados</h4>
+        <p>Personal altamente capacitado con experiencia en sistemas residenciales, comerciales e industriales.</p>
+      </div>
+    </div>
+    <div class="why-item">
+      <div class="why-dot"></div>
+      <div>
+        <h4>Equipos Industriales y Residenciales</h4>
+        <p>Cubrimos toda la gama, desde aires split domésticos hasta sistemas VRF y plantas de refrigeración industrial.</p>
+      </div>
+    </div>
+    <div class="why-item">
+      <div class="why-dot"></div>
+      <div>
+        <h4>Ingeniería Avanzada</h4>
+        <p>Más allá del servicio técnico: ofrecemos cálculo de cargas, modelado BIM y simulaciones CFD para proyectos exigentes.</p>
+      </div>
+    </div>
+    <div class="why-item">
+      <div class="why-dot"></div>
+      <div>
+        <h4>Garantía en Trabajos</h4>
+        <p>Respaldamos cada servicio con garantía de trabajo, materiales y satisfacción del cliente.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CONTACT ===== -->
+<section class="contact" id="contacto">
+  <div class="contact-layout">
+    <div class="contact-info reveal">
+      <h2>Hablemos de <span>Tu Proyecto</span></h2>
+      <p>
+        ¿Necesitas una revisión técnica gratuita, un presupuesto, o asesoría especializada en HVAC? Estamos disponibles para atenderte. Contáctanos hoy mismo.
+      </p>
+
+      <div class="contact-details">
+        <div class="contact-item">
+          <div class="contact-item-icon">📞</div>
+          <div class="contact-item-text">
+            <strong>Teléfono / WhatsApp</strong>
+            <a href="tel:+584142267689">0414 226 7689</a>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-item-icon">✉️</div>
+          <div class="contact-item-text">
+            <strong>Correo Electrónico</strong>
+            <a href="mailto:tellogarcia01@gmail.com">tellogarcia01@gmail.com</a>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-item-icon">📍</div>
+          <div class="contact-item-text">
+            <strong>Ubicación</strong>
+            <span>Caracas, El Paraíso – Centro Profesional Paraíso</span>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-item-icon">📱</div>
+          <div class="contact-item-text">
+            <strong>Instagram</strong>
+            <a href="https://instagram.com/semperfrios" target="_blank">@semperfrios</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="contact-form reveal">
+      <h3>Solicitar Servicio</h3>
+      <div class="form-group">
+        <label>Nombre Completo</label>
+        <input type="text" placeholder="Tu nombre">
+      </div>
+      <div class="form-group">
+        <label>Teléfono / WhatsApp</label>
+        <input type="tel" placeholder="04XX XXX XXXX">
+      </div>
+      <div class="form-group">
+        <label>Tipo de Servicio</label>
+        <select>
+          <option value="">Seleccionar...</option>
+          <option>Aire Acondicionado</option>
+          <option>Nevera / Congelador</option>
+          <option>Refrigeración Industrial</option>
+          <option>Sistema VRF</option>
+          <option>Fabricadora de Hielo</option>
+          <option>Cálculo de Carga Térmica</option>
+          <option>Modelado BIM / Planos</option>
+          <option>Simulación CFD</option>
+          <option>Diseño HVAC</option>
+          <option>Sector Hospitalario</option>
+          <option>Otro</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Descripción del Problema o Proyecto</label>
+        <textarea placeholder="Cuéntanos brevemente qué necesitas..."></textarea>
+      </div>
+      <button class="form-submit" onclick="handleSubmit(this)">Enviar Solicitud →</button>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <p>© 2025 Semperfrios · Todos los derechos reservados · Caracas, Venezuela</p>
+  <div class="footer-social">
+    <a href="https://instagram.com/semperfrios" target="_blank">@semperfrios</a>
+    <a href="mailto:tellogarcia01@gmail.com">tellogarcia01@gmail.com</a>
+  </div>
+</footer>
+
+<!-- ===== WHATSAPP BUTTON ===== -->
+<a class="wa-float" href="https://wa.me/584142267689?text=Hola%20Semperfrios,%20necesito%20información%20sobre%20sus%20servicios" target="_blank" title="Contactar por WhatsApp">
+  <svg width="28" height="28" viewBox="0 0 24 24" fill="white">
+    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
+  </svg>
+</a>
+
+<script>
+// Scroll reveal
+const reveals = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach((e, i) => {
+    if (e.isIntersecting) {
+      setTimeout(() => e.target.classList.add('visible'), i * 80);
+      observer.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.1 });
+reveals.forEach(r => observer.observe(r));
+
+// Form submit handler
+function handleSubmit(btn) {
+  const form = btn.closest('.contact-form');
+  const name = form.querySelector('input[type="text"]').value;
+  const phone = form.querySelector('input[type="tel"]').value;
+  const service = form.querySelector('select').value;
+  const desc = form.querySelector('textarea').value;
+
+  if (!name || !phone) {
+    btn.textContent = '⚠ Completa nombre y teléfono';
+    btn.style.background = '#c0392b';
+    setTimeout(() => { btn.textContent = 'Enviar Solicitud →'; btn.style.background = ''; }, 2500);
+    return;
+  }
+
+  const msg = encodeURIComponent(`Hola Semperfrios! Soy ${name}.\nServicio: ${service || 'No especificado'}\nTeléfono: ${phone}\n${desc ? 'Descripción: ' + desc : ''}`);
+  window.open(`https://wa.me/584142267689?text=${msg}`, '_blank');
+}
+
+// Smooth nav active state
+window.addEventListener('scroll', () => {
+  const nav = document.querySelector('nav');
+  nav.style.borderBottomColor = window.scrollY > 50 ? 'rgba(0,212,255,0.18)' : 'rgba(0,212,255,0.12)';
+});
+</script>
+</body>
+</html>
